@@ -390,14 +390,14 @@ const SermonPage = () => {
           description={metaDescription}
           path="/sermon"
         />
-        <div className="fixed inset-0 flex flex-col items-center justify-center bg-black">
+        <div className="fixed inset-0 flex flex-col items-center justify-center bg-black" role="status" aria-live="polite" aria-busy={!hookAuthError && !hookNetworkError}>
           <div className="text-center text-white max-w-md px-4">
             {hookAuthError ? (
-              <Lock className="h-12 w-12 mx-auto mb-6 text-yellow-500" />
+              <Lock className="h-12 w-12 mx-auto mb-6 text-yellow-400" aria-hidden="true" />
             ) : hookNetworkError ? (
-              <WifiOff className="h-12 w-12 mx-auto mb-6 text-red-500" />
+              <WifiOff className="h-12 w-12 mx-auto mb-6 text-red-400" aria-hidden="true" />
             ) : (
-              <Loader className="h-12 w-12 animate-spin mx-auto mb-6" />
+              <Loader className="h-12 w-12 animate-spin mx-auto mb-6" aria-hidden="true" />
             )}
             
             <p className="text-lg font-medium mb-2">
