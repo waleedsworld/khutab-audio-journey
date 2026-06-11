@@ -13,6 +13,7 @@ import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, A
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import MetaHelmet from '@/components/MetaHelmet';
+import useExperiment from '@/hooks/useExperiment';
 
 const categories = [
   {
@@ -103,12 +104,18 @@ const Index = () => {
   const { loading, generateSermon } = useSermon();
   const navigate = useNavigate();
 
+  // A/B test the primary call-to-action copy. Traffic is split deterministically
+  // per visitor; exposure and click-through are tracked via the harness.
+  const heroCta = useExperiment('hero_cta_copy', ['control', 'action']);
+  const heroCtaLabel = heroCta.is('action') ? 'Start Your Sermon' : 'Generate New Sermon';
+
   const handleCategoryClick = (categoryValue: string) => {
     setSelectedCategory(categoryValue);
     setIsModalOpen(true);
   };
 
   const handleCreateNew = () => {
+    heroCta.convert('generate_click');
     setSelectedCategory(undefined);
     setIsModalOpen(true);
   };
@@ -159,7 +166,7 @@ const Index = () => {
                 size="lg"
               >
                 <PlusCircle className="mr-2 h-5 w-5" />
-                Generate New Sermon
+                {heroCtaLabel}
               </Button>
             </div>
           </div>
