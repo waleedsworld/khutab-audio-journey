@@ -20,11 +20,14 @@ const NotFound = () => {
         description="Oops! The page you're looking for doesn't exist. Return to our homepage to discover AI-generated Islamic sermons."
         path={location.pathname}
       />
-      <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-secondary/50 to-background px-4">
         <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">404</h1>
-          <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-          <a href="/" className="text-blue-500 hover:text-blue-700 underline">
+          <h1 className="text-6xl font-bold mb-4 tracking-tight text-primary">404</h1>
+          <p className="text-xl text-muted-foreground mb-6">Oops! The page you're looking for doesn't exist.</p>
+          <a
+            href="/"
+            className="inline-flex items-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
             Return to Home
           </a>
         </div>

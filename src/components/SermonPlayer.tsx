@@ -365,8 +365,9 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
             size="icon"
             className="rounded-full bg-black/30 text-white hover:bg-black/50"
             onClick={onClose}
+            aria-label="Close player"
           >
-            <X className="h-6 w-6" />
+            <X className="h-6 w-6" aria-hidden="true" />
           </Button>
           
           <div className="flex items-center space-x-2">
@@ -385,11 +386,12 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
                 foreverMode ? "bg-primary hover:bg-primary/90" : "bg-white/10 hover:bg-white/20"
               )}
               onClick={onForeverModeToggle}
+              aria-pressed={foreverMode}
             >
               <Repeat className={cn(
                 "h-4 w-4 mr-1",
                 foreverMode && "text-primary-foreground"
-              )} />
+              )} aria-hidden="true" />
               Forever Mode
             </Button>
             
@@ -481,8 +483,9 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
                   className="rounded-full text-white hover:bg-white/10"
                   onClick={toggleMute}
                   disabled={audioError || hasError || audioLoading}
+                  aria-label={isMuted ? 'Unmute' : 'Mute'}
                 >
-                  <VolumeIcon className="h-5 w-5" />
+                  <VolumeIcon className="h-5 w-5" aria-hidden="true" />
                 </Button>
                 <Slider
                   value={[isMuted ? 0 : volume]}
@@ -504,8 +507,9 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
                   )}
                   onClick={onPrevious}
                   disabled={!hasPrevious}
+                  aria-label="Previous sermon"
                 >
-                  <ArrowLeft className="h-5 w-5" />
+                  <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                 </Button>
                 
                 <Button 
@@ -522,8 +526,9 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
                     }
                   }}
                   disabled={audioError || hasError || audioLoading}
+                  aria-label="Rewind 10 seconds"
                 >
-                  <SkipBack className="h-5 w-5" />
+                  <SkipBack className="h-5 w-5" aria-hidden="true" />
                 </Button>
                 
                 <Button 
@@ -532,11 +537,12 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
                   className={`rounded-full h-12 w-12 ${audioError || hasError || audioLoading ? 'bg-gray-500 text-white/70 cursor-not-allowed' : 'bg-white text-black hover:bg-white/90'}`}
                   onClick={togglePlayPause}
                   disabled={audioError || hasError || audioLoading}
+                  aria-label={isPlaying ? 'Pause' : 'Play'}
                 >
                   {isPlaying ? (
-                    <Pause className="h-6 w-6" />
+                    <Pause className="h-6 w-6" aria-hidden="true" />
                   ) : (
-                    <Play className="h-6 w-6 ml-1" />
+                    <Play className="h-6 w-6 ml-1" aria-hidden="true" />
                   )}
                 </Button>
                 
@@ -550,8 +556,9 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
                     }
                   }}
                   disabled={audioError || hasError || audioLoading}
+                  aria-label="Forward 10 seconds"
                 >
-                  <SkipForward className="h-5 w-5" />
+                  <SkipForward className="h-5 w-5" aria-hidden="true" />
                 </Button>
                 
                 <Button 
@@ -563,11 +570,12 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
                   )}
                   onClick={onNext}
                   disabled={!hasNext || isLoadingNext}
+                  aria-label={isLoadingNext ? 'Loading next sermon' : 'Next sermon'}
                 >
                   {isLoadingNext ? (
-                    <Loader2 className="h-5 w-5 animate-spin" />
+                    <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
                   ) : (
-                    <ArrowRight className="h-5 w-5" />
+                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
                   )}
                 </Button>
               </div>
@@ -583,8 +591,10 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
                       : "bg-white/10 text-white hover:bg-white/20"
                   )}
                   onClick={onForeverModeToggle}
+                  aria-label="Toggle forever mode"
+                  aria-pressed={foreverMode}
                 >
-                  <Repeat className="h-4 w-4" />
+                  <Repeat className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </div>
             </div>
