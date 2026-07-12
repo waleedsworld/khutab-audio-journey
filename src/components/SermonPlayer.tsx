@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Play, Pause, SkipBack, SkipForward, Volume2, Volume1, VolumeX, AlertTriangle, ExternalLink, Repeat, ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
+import { X, Play, Pause, SkipBack, SkipForward, Volume2, Volume1, VolumeX, AlertTriangle, ExternalLink, Repeat, ArrowLeft, ArrowRight, Loader2, Gauge, Bookmark, BookmarkCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { cn } from '@/lib/utils';
@@ -25,7 +25,13 @@ interface SermonPlayerProps {
   onAudioEnded?: () => void;
   currentIndex?: number;
   totalSermons?: number;
+  isFavorite?: boolean;
+  onToggleFavorite?: () => void;
 }
+
+// Playback speeds the listener can cycle through. 1x sits in the middle so a
+// single tap moves toward slower or faster narration without a dropdown.
+const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 2] as const;
 
 const SermonPlayer: React.FC<SermonPlayerProps> = ({
   title,
@@ -45,6 +51,8 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
   onAudioEnded,
   currentIndex = 0,
   totalSermons = 1,
+  isFavorite = false,
+  onToggleFavorite,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -56,6 +64,7 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
   const [audioLoading, setAudioLoading] = useState(true);
   const [audioInitialized, setAudioInitialized] = useState(false);
   const [audioEnded, setAudioEnded] = useState(false);
+  const [playbackRate, setPlaybackRate] = useState(1);
   const audioRef = useRef<HTMLAudioElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -208,6 +217,21 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
       }
     }
   };
+
+  // Advance to the next playback speed, wrapping back to the start of the list.
+  const cyclePlaybackRate = () => {
+    const currentIdx = PLAYBACK_RATES.indexOf(playbackRate as (typeof PLAYBACK_RATES)[number]);
+    const nextRate = PLAYBACK_RATES[(currentIdx + 1) % PLAYBACK_RATES.length];
+    setPlaybackRate(nextRate);
+  };
+
+  // Keep the underlying audio element's rate in sync with the chosen speed.
+  // Re-applied when the source changes because a fresh element resets to 1x.
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.playbackRate = playbackRate;
+    }
+  }, [playbackRate, completeAudioUrl, audioInitialized]);
 
   const formatTime = (time: number) => {
     const minutes = Math.floor(time / 60);
@@ -395,6 +419,26 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
               Forever Mode
             </Button>
             
+            {onToggleFavorite && (
+              <Button
+                variant={isFavorite ? "default" : "ghost"}
+                size="sm"
+                aria-label={isFavorite ? "Remove from saved sermons" : "Save this sermon"}
+                className={cn(
+                  "rounded-full backdrop-blur-md text-white",
+                  isFavorite ? "bg-primary hover:bg-primary/90" : "bg-white/10 hover:bg-white/20"
+                )}
+                onClick={onToggleFavorite}
+              >
+                {isFavorite ? (
+                  <BookmarkCheck className="h-4 w-4 mr-1" />
+                ) : (
+                  <Bookmark className="h-4 w-4 mr-1" />
+                )}
+                {isFavorite ? "Saved" : "Save"}
+              </Button>
+            )}
+
             <Button
               variant="ghost"
               size="sm"
@@ -495,6 +539,20 @@ const SermonPlayer: React.FC<SermonPlayerProps> = ({
                   className="w-24"
                   disabled={audioError || hasError || audioLoading}
                 />
+
+                {/* Playback speed — tap to cycle through the available rates. */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label={`Playback speed ${playbackRate}x`}
+                  title="Change playback speed"
+                  className="rounded-full h-8 min-w-[3.5rem] px-2 text-white hover:bg-white/10"
+                  onClick={cyclePlaybackRate}
+                  disabled={audioError || hasError || audioLoading}
+                >
+                  <Gauge className="h-4 w-4 mr-1" />
+                  {playbackRate}x
+                </Button>
               </div>
               
               <div className="flex items-center space-x-3">

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Bookmark } from 'lucide-react';
 import ThemeToggle from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 
@@ -54,6 +54,14 @@ const Header: React.FC = () => {
               {link.label}
             </button>
           ))}
+          {/* Route link to the listener's saved sermons collection. */}
+          <Link
+            to="/favorites"
+            className="flex items-center text-sm font-medium text-primary/80 transition-colors hover:text-primary"
+          >
+            <Bookmark className="h-4 w-4 mr-1" />
+            Saved
+          </Link>
           <ThemeToggle />
         </nav>
 
@@ -82,6 +90,14 @@ const Header: React.FC = () => {
               {link.label}
             </button>
           ))}
+          <Link
+            to="/favorites"
+            onClick={() => setMenuOpen(false)}
+            className="flex items-center px-2 py-2 rounded-md text-sm font-medium text-primary/80 hover:bg-primary/5 hover:text-primary transition-colors"
+          >
+            <Bookmark className="h-4 w-4 mr-2" />
+            Saved
+          </Link>
         </nav>
       )}
     </header>

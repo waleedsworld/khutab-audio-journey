@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Sermon } from '@/lib/api';
 import SermonPlayer from '@/components/SermonPlayer';
 import useSermon from '@/hooks/useSermon';
+import useFavorites from '@/hooks/useFavorites';
 import { Loader, AlertTriangle, WifiOff, RotateCw, RefreshCw, Wifi, ExternalLink, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
@@ -21,9 +22,10 @@ const SermonPage = () => {
     error: hookError, 
     networkError: hookNetworkError,
     authError: hookAuthError, 
-    retryCount, 
-    isOnline 
+    retryCount,
+    isOnline
   } = useSermon();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const [sermon, setSermon] = useState<Sermon | null>(null);
   const [sermonHistory, setSermonHistory] = useState<Sermon[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -172,6 +174,20 @@ const SermonPage = () => {
 
   const handleClose = () => {
     navigate('/');
+  };
+
+  // Save/unsave the sermon currently on screen. Persistence lives in the
+  // useFavorites hook; here we just relay the outcome back to the listener.
+  const handleToggleFavorite = () => {
+    if (!sermon) return;
+    const nowSaved = toggleFavorite(sermon);
+    if (nowSaved) {
+      toast.success('Sermon saved', {
+        description: 'Find it any time on your Saved Sermons page.',
+      });
+    } else {
+      toast.info('Removed from saved sermons');
+    }
   };
 
   const handleGenerateNew = async () => {
@@ -562,6 +578,8 @@ const SermonPage = () => {
         onAudioEnded={handleAudioEnded}
         currentIndex={currentIndex}
         totalSermons={sermonHistory.length}
+        isFavorite={isFavorite(sermon)}
+        onToggleFavorite={handleToggleFavorite}
       />
     </>
   );

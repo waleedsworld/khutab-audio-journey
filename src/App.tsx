@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import SermonPage from "./pages/SermonPage";
+import FavoritesPage from "./pages/FavoritesPage";
 import ApiTestPage from "./pages/ApiTestPage";
 import NotFound from "./pages/NotFound";
 
@@ -22,6 +23,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/sermon" element={<SermonPage />} />
+            <Route path="/favorites" element={<FavoritesPage />} />
             <Route path="/api-test" element={<ApiTestPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

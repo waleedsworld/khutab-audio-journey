@@ -14,6 +14,8 @@
 
 - **One-tap sermon generation** — pick from six curated themes (Fundamentals, Specific Topics, Spiritual Motivation, Practical Guidance, Community, Reflection) and generate instantly.
 - **Listen along** — every sermon comes with narrated audio and a built-in player, so you can read the text and hear it too.
+- **Adjustable playback speed** — cycle the narration through 0.75×, 1×, 1.25×, 1.5×, and 2× right from the player to suit your pace.
+- **Save your favourites** — bookmark any sermon and revisit it later from a dedicated **Saved Sermons** page; your collection is kept on your device.
 - **Light & dark mode** — a calm green-and-gold palette by day, an easy-on-the-eyes deep green by night. Your choice is remembered.
 - **Fully responsive** — a proper mobile menu, fluid layouts, and touch-friendly controls from phone to desktop.
 - **Resilient by design** — network-aware retries, offline detection, graceful fallbacks to sample sermons, and clear, friendly error messages when the server is having a moment.

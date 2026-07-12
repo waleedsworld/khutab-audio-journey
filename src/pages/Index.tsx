@@ -312,6 +312,9 @@ const Index = () => {
               <a href="#categories" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 Categories
               </a>
+              <Link to="/favorites" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                Saved
+              </Link>
               <Link to="/api-test" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 API Status
               </Link>
