@@ -10,6 +10,12 @@ import { toast } from 'sonner';
 import { API_BASE_URL } from '@/lib/api';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
+interface PreviewData {
+  audio_url?: string;
+  fullAudioUrl?: string;
+  [key: string]: unknown;
+}
+
 interface GenerateKhutabModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -23,7 +29,7 @@ const GenerateKhutabModal: React.FC<GenerateKhutabModalProps> = ({
 }) => {
   const [loading, setLoading] = useState(false);
   const [purpose, setPurpose] = useState(selectedCategory || 'patience');
-  const [previewData, setPreviewData] = useState<any>(null);
+  const [previewData, setPreviewData] = useState<PreviewData | null>(null);
   const [audioError, setAudioError] = useState(false);
   const [audioLoaded, setAudioLoaded] = useState(false);
   const [rawAudioUrl, setRawAudioUrl] = useState<string>('');

@@ -8,12 +8,18 @@ import { Link } from 'react-router-dom';
 import { API_BASE_URL } from '@/lib/api';
 import MetaHelmet from '@/components/MetaHelmet';
 
+interface ApiResponseData {
+  audio_url?: string;
+  fullAudioUrl?: string;
+  [key: string]: unknown;
+}
+
 const ApiTestPage = () => {
   const [endpoint, setEndpoint] = useState<string>('/generate-khutab');
   const [method, setMethod] = useState<string>('POST');
   const [payload, setPayload] = useState<string>('{"purpose":"patience"}');
   const [response, setResponse] = useState<string>('');
-  const [responseData, setResponseData] = useState<any>(null);
+  const [responseData, setResponseData] = useState<ApiResponseData | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [status, setStatus] = useState<string>('');
   const [headers, setHeaders] = useState<string>('{"Content-Type": "application/json"}');
